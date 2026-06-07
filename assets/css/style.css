@@ -1,10 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&display=swap");
 
-/* Variablen */
 :root {
-  --primary: #ffd60a; /* gelb */
-  --primary-hover: #ff8c00; /* orange für Feuer-Effekt */
-  --dark-primary: #1a0000; /* dunkelrot Hintergrund */
+  --primary: #ffd60a;
+  --primary-hover: #ff8c00;
+  --dark-primary: #1a0000;
 }
 
 * {
@@ -17,7 +16,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* 🔥 Hintergrund */
 body {
   font-family: "Poppins", sans-serif;
   background: linear-gradient(135deg, #1a0000, #330000, #660000, #990000);
@@ -71,7 +69,6 @@ header ul li a:hover {
   text-shadow: 0 0 10px #ff8c00, 0 0 20px #ff4500, 0 0 30px #ff0000;
 }
 
-/* 🔥 FIRE ANIMATION */
 @keyframes fireGlow {
   0% {
     text-shadow: 0 0 5px #ffd60a, 0 0 10px #ff8c00, 0 0 15px #ff4500;
@@ -84,7 +81,6 @@ header ul li a:hover {
   }
 }
 
-/* Sections transparent */
 section {
   background-color: transparent;
 }
@@ -166,9 +162,22 @@ ul.social-icons {
   color: var(--primary);
 }
 
+.btn-dark-outlined a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
 .btn-dark-outlined:hover {
   background-color: var(--primary);
-  color: #000 !important;
+}
+
+.btn-dark-outlined:hover a {
+  color: #000;
+}
+
+.hero-buttons .btn-dark-outlined a {
+  color: var(--primary);
+  text-decoration: none;
 }
 
 /* About Section */
@@ -202,6 +211,11 @@ section.about-section {
   color: #ddd;
 }
 
+.about-content .btn-primary a {
+  color: #000;
+  text-decoration: none;
+}
+
 /* Projects Section */
 section.projects-section {
   padding: 50px 120px;
@@ -215,10 +229,11 @@ section.projects-section {
 
 .projects-cards {
   display: flex;
+  flex-wrap: wrap;
 }
 
 .projects-card-box {
-  width: 33.33%;
+  width: calc(33.33% - 20px);
   margin: 35px 10px;
   padding: 33px;
   background: rgba(0, 0, 0, 0.4);
@@ -229,6 +244,89 @@ section.projects-section {
 .projects-card-box:hover {
   transform: translateY(-5px);
   box-shadow: 0 0 20px rgba(255, 214, 10, 0.5);
+}
+
+.projects-card-box__icons i {
+  color: var(--primary);
+  font-size: 2rem;
+  text-shadow: 0 0 10px #ffd60a;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+.projects-card-box__desc h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.projects-card-box__desc p {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.projects-card-box__buttons {
+  margin-top: 20px;
+}
+
+.projects-card-box__buttons button {
+  margin-top: 10px;
+}
+
+/* Tech Stack for STOCKFLOW */
+.tech-stack {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-stack span {
+  background: rgba(255, 214, 10, 0.15);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--primary);
+  border: 1px solid rgba(255, 214, 10, 0.3);
+  letter-spacing: 0.5px;
+}
+
+/* STOCKFLOW Buttons */
+.stockflow-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.stockflow-buttons button {
+  flex: 1;
+  text-align: center;
+}
+
+.stockflow-buttons .demo-btn {
+  background: linear-gradient(135deg, #ffd60a, #ff8c00);
+  box-shadow: 0 0 10px #ffd60a;
+}
+
+.stockflow-buttons .demo-btn a {
+  color: #1a0000;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.stockflow-buttons .demo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px #ff8c00;
+}
+
+.stockflow-buttons .btn-dark-outlined a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.stockflow-buttons .btn-dark-outlined:hover a {
+  color: #000;
 }
 
 /* Contact Section */
@@ -245,18 +343,38 @@ section.contact-section {
 
 .contact-section input,
 .contact-section textarea {
-  background: rgba(0, 0, 0, 0.4);
-  color: #fff;
-  width: 300px;
-  padding: 8px;
-  margin-bottom: 10px;
+  width: 400px;
+  padding: 10px;
+  margin: 10px 0;
   border-radius: 5px;
   border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 
 .contact-section input:focus,
 textarea:focus {
   outline: 1px solid var(--primary);
+}
+
+.contact__github button {
+  background-color: transparent;
+  border: 1px solid var(--primary);
+  margin-top: 20px;
+}
+
+.contact__github button a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contact__github button:hover {
+  background-color: var(--primary);
+}
+
+.contact__github button:hover a {
+  color: #000;
 }
 
 /* Footer */
@@ -265,4 +383,90 @@ footer {
   color: gray;
   text-align: center;
   padding: 15px 0;
+}
+
+footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Responsive Design */
+@media only screen and (max-width: 760px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  header ul {
+    margin-top: 10px;
+  }
+  
+  .hero-img img {
+    display: none;
+  }
+
+  .hero-section {
+    flex-direction: column;
+    padding: 40px;
+    padding-top: 170px;
+  }
+  
+  .about-section {
+    flex-direction: column;
+    padding: 40px;
+  }
+  
+  .about-content {
+    margin-left: 0;
+    margin-top: 30px;
+  }
+  
+  .projects-section {
+    padding: 40px;
+  }
+  
+  .projects-cards {
+    flex-direction: column;
+    margin-top: 15px;
+  }
+  
+  .projects-card-box {
+    width: 100%;
+    margin: 10px 0px;
+  }
+  
+  .contact-section input,
+  .contact-section textarea {
+    width: 100%;
+  }
+  
+  .stockflow-buttons {
+    flex-direction: column;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .hero-buttons button {
+    width: 100%;
+  }
+}
+
+/* Small screens */
+@media only screen and (max-width: 480px) {
+  .hero-section__title {
+    font-size: 32px;
+  }
+  
+  .projects-card-box {
+    padding: 20px;
+  }
+  
+  .tech-stack span {
+    font-size: 8px;
+    padding: 3px 7px;
+  }
 }
